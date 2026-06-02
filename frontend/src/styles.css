@@ -1,0 +1,258 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Slabo+27px&display=swap");
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Slabo 27px", serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-purple-light: var(--purple-light);
+  --color-purple-pale: var(--purple-pale);
+  --shadow-soft: 0 8px 28px -18px color-mix(in oklab, var(--primary) 34%, transparent);
+  --shadow-elevated: 0 16px 45px -20px color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+:root {
+  --background: oklch(0.97 0.01 309);
+  --foreground: oklch(0.29 0.12 311);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.29 0.12 311);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.29 0.12 311);
+  --primary: oklch(0.33 0.18 310);
+  --primary-foreground: oklch(1 0 0);
+  --purple-light: oklch(0.55 0.19 316);
+  --purple-pale: oklch(0.94 0.045 314);
+  --secondary: oklch(0.93 0.085 94);
+  --secondary-foreground: oklch(0.29 0.12 311);
+  --muted: oklch(0.94 0.02 314);
+  --muted-foreground: oklch(0.46 0.1 312);
+  --accent: oklch(0.95 0.03 320);
+  --accent-foreground: oklch(0.29 0.14 312);
+  --gold: oklch(0.84 0.14 94);
+  --border: oklch(0.62 0.08 313 / 22%);
+  --input: oklch(0.98 0.01 315);
+  --ring: oklch(0.49 0.2 316);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    line-height: 1.6;
+    letter-spacing: 0;
+    cursor: auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: 0;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  @media (max-width: 1024px) {
+    body {
+      cursor: auto;
+    }
+  }
+}
+
+@layer components {
+  .section-odd {
+    background-color: oklch(0.97 0.01 309);
+  }
+
+  .section-even {
+    background-color: oklch(0.95 0.03 318);
+  }
+
+  .sia-container {
+    @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 md:px-8;
+  }
+
+  .sia-display {
+    @apply text-[2rem] font-bold leading-[1.08] sm:text-[2.65rem] md:text-[3.75rem];
+  }
+
+  .sia-h1 {
+    @apply text-[1.9rem] font-bold leading-[1.12] sm:text-[2.35rem] md:text-[3.35rem];
+  }
+
+  .sia-h2 {
+    @apply text-[1.55rem] font-bold leading-[1.14] sm:text-[2rem] md:text-[2.6rem];
+  }
+
+  .sia-h3 {
+    @apply text-[1.3rem] font-bold leading-[1.2] md:text-[1.9rem];
+  }
+
+  .sia-body {
+    @apply text-base leading-[1.75] text-muted-foreground;
+  }
+
+  .sia-caption {
+    @apply text-[13px] tracking-[0.05em] text-muted-foreground;
+  }
+
+  .sia-button {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border px-6 py-3 text-sm font-semibold uppercase tracking-[0.05em] transition-all duration-300;
+  }
+
+  .sia-button-primary {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border border-primary bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-[0.05em] text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-purple-light;
+    box-shadow: 0 0 0 transparent;
+  }
+
+  .sia-button-primary:hover {
+    box-shadow: 0 10px 30px -16px color-mix(in oklab, var(--purple-light) 75%, transparent);
+  }
+
+  .sia-button-outline {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border border-primary bg-transparent px-6 py-3 text-sm font-semibold uppercase tracking-[0.05em] text-primary transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .sia-card {
+    @apply rounded-2xl border border-border/60 bg-card p-5 sm:p-6 transition-all duration-300;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .sia-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  @media (max-width: 767px) {
+    .sia-card:hover {
+      transform: none;
+    }
+  }
+
+  .lotus-divider {
+    @apply flex items-center justify-center py-8 text-gold;
+  }
+
+  .glass-nav {
+    background-color: color-mix(in oklab, var(--background) 85%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  .ticker-track {
+    animation: ticker-slide 26s linear infinite;
+    will-change: transform;
+  }
+}
+
+@layer utilities {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .float-petal {
+    animation: petal-drift 12s ease-in-out infinite;
+  }
+
+  .float-petal:nth-child(2) {
+    animation-delay: 1.6s;
+  }
+
+  .float-petal:nth-child(3) {
+    animation-delay: 3.2s;
+  }
+
+  .float-petal:nth-child(4) {
+    animation-delay: 5s;
+  }
+}
+
+@keyframes petal-drift {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-18px) translateX(8px) rotate(9deg);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes ticker-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
